@@ -1,0 +1,171 @@
+:root {
+    --color-temp: #a78bfa;
+    --color-hum: #22d3ee;
+    --color-vol: #4ade80;
+    --color-lvl: #fb923c;
+    --color-deb: #f87171;
+    --bg-light: #fdfdfd;
+    --border-color: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    padding: 40px;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.main-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.main-header h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.main-header p {
+    font-size: 18px;
+    color: #666;
+}
+
+.grid-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 25px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.card h3 {
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Donut Styles */
+.donut-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.donut-bg {
+    fill: none;
+    stroke: #f3f4f6;
+    stroke-width: 12;
+}
+
+.donut-fill {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 251;
+    /* 2 * pi * 40 */
+    stroke-dashoffset: 251;
+    transition: stroke-dashoffset 1s ease-out;
+}
+
+.donut-fill.temp {
+    stroke: var(--color-temp);
+}
+
+.donut-fill.hum {
+    stroke: var(--color-hum);
+}
+
+.donut-fill.vol {
+    stroke: var(--color-vol);
+}
+
+.donut-fill.lvl {
+    stroke: var(--color-lvl);
+}
+
+.donut-fill.deb {
+    stroke: var(--color-deb);
+}
+
+.donut-val {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Info Cards */
+.update-content {
+    text-align: center;
+}
+
+.update-content p {
+    font-size: 14px;
+    color: #333;
+}
+
+.update-content h2 {
+    font-size: 28px;
+    margin: 5px 0;
+}
+
+.running-val {
+    font-size: 60px;
+    font-weight: 400;
+}
+
+/* Charts */
+.chart-card {
+    height: 150px;
+    padding: 10px;
+}
+
+.full-row {
+    margin-top: 20px;
+}
+
+.main-chart-card {
+    height: 300px;
+    padding: 20px;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+@media (max-width: 1100px) {
+    .grid-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .grid-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

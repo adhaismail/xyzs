@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANDAL Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="main-header">
+            <h1>ANDAL</h1>
+            <p>Automated Network for Data Acquisition and Logging</p>
+        </header>
+
+        <!-- TOP ROW: Gauges & Latest Update -->
+        <div class="grid-row">
+            <div class="card gauge-card">
+                <h3>Temperature (°C)</h3>
+                <div class="donut-container">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="donut-bg" cx="50" cy="50" r="40" />
+                        <circle id="donut-temp" class="donut-fill temp" cx="50" cy="50" r="40" />
+                    </svg>
+                    <div id="val-temp" class="donut-val">0</div>
+                </div>
+            </div>
+            <div class="card gauge-card">
+                <h3>Humidity (%RH)</h3>
+                <div class="donut-container">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="donut-bg" cx="50" cy="50" r="40" />
+                        <circle id="donut-hum" class="donut-fill hum" cx="50" cy="50" r="40" />
+                    </svg>
+                    <div id="val-hum" class="donut-val">0</div>
+                </div>
+            </div>
+            <div class="card gauge-card">
+                <h3>Volume Air (m³)</h3>
+                <div class="donut-container">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="donut-bg" cx="50" cy="50" r="40" />
+                        <circle id="donut-vol" class="donut-fill vol" cx="50" cy="50" r="40" />
+                    </svg>
+                    <div id="val-vol" class="donut-val">0</div>
+                </div>
+            </div>
+            <div class="card gauge-card">
+                <h3>Level Air (%)</h3>
+                <div class="donut-container">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="donut-bg" cx="50" cy="50" r="40" />
+                        <circle id="donut-lvl" class="donut-fill lvl" cx="50" cy="50" r="40" />
+                    </svg>
+                    <div id="val-lvl" class="donut-val">0</div>
+                </div>
+            </div>
+            <div class="card gauge-card">
+                <h3>Debit Air (m³/h)</h3>
+                <div class="donut-container">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="donut-bg" cx="50" cy="50" r="40" />
+                        <circle id="donut-deb" class="donut-fill deb" cx="50" cy="50" r="40" />
+                    </svg>
+                    <div id="val-deb" class="donut-val">0</div>
+                </div>
+            </div>
+            <div class="card info-card">
+                <h3>Latest Update</h3>
+                <div class="update-content">
+                    <p id="update-day">Monday</p>
+                    <h2 id="update-time">09:20:15</h2>
+                    <p id="update-date">24/01/2026</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDDLE ROW: Mini Charts & Running Hours -->
+        <div class="grid-row">
+            <div class="card chart-card"><canvas id="mini-temp"></canvas></div>
+            <div class="card chart-card"><canvas id="mini-hum"></canvas></div>
+            <div class="card chart-card"><canvas id="mini-vol"></canvas></div>
+            <div class="card chart-card"><canvas id="mini-lvl"></canvas></div>
+            <div class="card chart-card"><canvas id="mini-deb"></canvas></div>
+            <div class="card info-card">
+                <h3>Running Hours</h3>
+                <div class="running-val">24</div>
+            </div>
+        </div>
+
+        <!-- BOTTOM ROW: Full History Chart -->
+        <div class="full-row">
+            <div class="card main-chart-card">
+                <canvas id="mainHistoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
